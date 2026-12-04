@@ -118,7 +118,7 @@ Analytics does not load. In `site.config.mjs`, `analytics.enabled` is `false` an
 
 ## Contact
 
-`contact.email` is `todo@example.com` on purpose. Replace it before expecting mail. No form service is connected.
+`contact.email` in `site.config.mjs` is `prop.dees@gmail.com`. The contact page is a mailto link. No form service is connected.
 
 ## What not to change for a single page
 

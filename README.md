@@ -27,4 +27,4 @@ The site URL and the `/new-authority-stack` base path live in `site.config.mjs`.
 
 - Affiliate URLs in `src/data/affiliates.json` are official company pages. `affiliate` is `false` until a real program exists. Paid links then get `rel="sponsored nofollow"`.
 - Analytics is off (`analytics.enabled` in `site.config.mjs`). Ad slots are empty.
-- The contact address is `todo@example.com` until it is replaced. No form host is connected.
+- The contact address is `prop.dees@gmail.com`, linked as mailto. No form host is connected.

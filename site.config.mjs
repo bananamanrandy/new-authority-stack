@@ -25,8 +25,7 @@ export const siteConfig = {
     measurementId: "",
   },
   contact: {
-    /** TODO: replace with a real inbox. example.com is a placeholder and will not deliver mail. */
-    email: "todo@example.com",
+    email: "prop.dees@gmail.com",
   },
 };
 
