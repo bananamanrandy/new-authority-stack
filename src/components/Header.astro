@@ -1,0 +1,37 @@
+---
+import { categories } from "../data/categories";
+
+const path = Astro.url.pathname;
+const base = import.meta.env.BASE_URL;
+
+function href(pathname: string) {
+  const trimmed = pathname.replace(/^\//, "");
+  return `${base}${trimmed}`;
+}
+
+function current(pathname: string) {
+  const target = href(pathname);
+  return path === target || path === target.replace(/\/$/, "");
+}
+---
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href={href("/")}>
+      New Authority Stack
+      <small>Setup notes for a new MC</small>
+    </a>
+    <nav class="nav" aria-label="Categories">
+      {
+        categories.map((category) => (
+          <a
+            href={href(`/category/${category.slug}/`)}
+            aria-current={current(`/category/${category.slug}/`) ? "page" : undefined}
+          >
+            {category.name}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>

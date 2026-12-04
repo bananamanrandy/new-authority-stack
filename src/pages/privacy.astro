@@ -1,0 +1,33 @@
+---
+import Base from "../layouts/Base.astro";
+import Sources from "../components/Sources.astro";
+import { formatDate } from "../lib/format";
+
+const verified = new Date("2026-12-04T00:00:00Z");
+const description =
+  "Privacy notes for New Authority Stack. The site sets no cookies and loads no analytics while the analytics flag is off.";
+---
+
+<Base title="Privacy" description={description}>
+  <article class="prose">
+    <p class="kicker">Privacy</p>
+    <h1>Privacy</h1>
+    <p class="verified">Last verified <time datetime="2026-12-04">{formatDate(verified)}</time></p>
+    <p>
+      This site is static. Pages are files. The site itself does not have accounts, a database, or a form handler.
+    </p>
+    <p>
+      It does not set cookies. Analytics is off. No analytics script is added to the page unless <code>analytics.enabled</code> is true and a measurement id is set in <code>site.config.mjs</code>. If that flag is turned on later, this page should be updated before the change is published.
+    </p>
+    <p>
+      The contact page is a mailto link. The message stays in your email program. It is not submitted to this site.
+    </p>
+    <p>
+      The site is hosted on GitHub Pages. GitHub receives the usual server logs for requests to the host, under GitHub's own privacy terms. Outbound links leave this site, and the other site has its own policy.
+    </p>
+    <p>
+      Do not send a Social Security number, a USDOT PIN, bank details, or a copy of a factoring contract to the contact address. A correction only needs the page and the public source.
+    </p>
+    <Sources />
+  </article>
+</Base>

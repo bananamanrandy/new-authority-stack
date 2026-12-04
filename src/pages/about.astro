@@ -1,0 +1,30 @@
+---
+import Base from "../layouts/Base.astro";
+import Sources from "../components/Sources.astro";
+import { formatDate } from "../lib/format";
+
+const verified = new Date("2026-12-04T00:00:00Z");
+const description =
+  "What New Authority Stack is: short, sourced notes for owner-operators and small fleets setting up a new MC or DOT number.";
+---
+
+<Base title="About" description={description}>
+  <article class="prose">
+    <p class="kicker">About</p>
+    <h1>About this site</h1>
+    <p class="verified">Last verified <time datetime="2026-12-04">{formatDate(verified)}</time></p>
+    <p>
+      New Authority Stack is a set of plain notes for owner-operators and small fleets who just got, or are about to get, an MC or DOT number. The first decisions are usually the same: factoring, a fuel card, an ELD, insurance, and the filings that make the authority active.
+    </p>
+    <p>
+      Pages state what an official page or a company's own page says, and they link it. If a fee is not on that page, the guide says not published. There are no star ratings, no "best of" lists, and no invented quotes.
+    </p>
+    <p>
+      The site is independent. It is not FMCSA, not a factor, and not an insurer. Nothing here is legal, insurance, or financial advice. The <a href={`${import.meta.env.BASE_URL}terms/`}>terms</a> say that in full.
+    </p>
+    <p>
+      Partner links go to company sites. They are not paid links today. If that changes, the link markup and the <a href={`${import.meta.env.BASE_URL}disclosure/`}>affiliate disclosure</a> change with it.
+    </p>
+    <Sources />
+  </article>
+</Base>

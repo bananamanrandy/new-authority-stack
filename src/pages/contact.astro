@@ -1,0 +1,38 @@
+---
+import Base from "../layouts/Base.astro";
+import Sources from "../components/Sources.astro";
+import { siteConfig } from "../../site.config.mjs";
+import { formatDate } from "../lib/format";
+
+const verified = new Date("2026-12-04T00:00:00Z");
+const email = siteConfig.contact.email;
+const placeholder = email.endsWith("@example.com");
+const description = "How to reach New Authority Stack. The inbox is a placeholder until a real address is set.";
+---
+
+<Base title="Contact" description={description}>
+  <article class="prose">
+    <p class="kicker">Contact</p>
+    <h1>Contact</h1>
+    <p class="verified">Last verified <time datetime="2026-12-04">{formatDate(verified)}</time></p>
+    {
+      placeholder && (
+        <p class="todo">
+          <strong>TODO:</strong> the address below is a placeholder. Mail to example.com will not be delivered.
+          Replace <code>contact.email</code> in <code>site.config.mjs</code> with a real inbox.
+          A hosted form (Formspree's free tier is one option) needs an account this repo does not have, so no form endpoint is wired up.
+        </p>
+      )
+    }
+    <p>
+      Corrections to a cited fact are welcome. Send the page URL and the source that disagrees.
+    </p>
+    <p>
+      <a href={`mailto:${email}?subject=New%20Authority%20Stack`}>{email}</a>
+    </p>
+    <p>
+      This page does not store messages. A mailto link opens your own email program.
+    </p>
+    <Sources />
+  </article>
+</Base>

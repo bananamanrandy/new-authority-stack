@@ -1,0 +1,10 @@
+---
+interface Props {
+  slot: "top" | "rail";
+}
+const { slot } = Astro.props;
+---
+
+<div class="ad-slot" data-slot={slot} role="complementary" aria-label="Reserved advertisement space">
+  <span>Reserved ad slot</span>
+</div>

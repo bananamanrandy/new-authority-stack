@@ -1,0 +1,76 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Sources from "../components/Sources.astro";
+import { categories } from "../data/categories";
+import { formatDate } from "../lib/format";
+import { siteConfig } from "../../site.config.mjs";
+
+const guides = (await getCollection("guides", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.published.valueOf() - a.data.published.valueOf(),
+);
+const base = import.meta.env.BASE_URL;
+const verified = new Date("2026-12-04T00:00:00Z");
+
+const description =
+  "Practical notes for owner-operators and small fleets who just got an MC or DOT number. Factoring fees, fuel cards, ELDs, insurance, and the setup filings.";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: siteConfig.name,
+    url: new URL(base, Astro.site).href,
+    description,
+  },
+];
+---
+
+<Base title={siteConfig.name} description={description} jsonLd={jsonLd}>
+  <article class="prose">
+    <p class="kicker">Directory</p>
+    <h1>What a new authority has to buy, without the pitch</h1>
+    <p class="deck">
+      Notes for owner-operators and small fleets setting up an MC. Each guide cites the page the fact came from. If a fee is not on that page, it says not published.
+    </p>
+    <p class="verified">Last verified <time datetime="2026-12-04">{formatDate(verified)}</time></p>
+
+    <h2>Categories</h2>
+    <ul class="card-list">
+      {
+        categories.map((category) => {
+          const count = guides.filter((guide) => guide.data.category === category.slug).length;
+          return (
+            <li>
+              <a href={`${base}category/${category.slug}/`}>
+                <strong>{category.name}</strong>
+                <span>
+                  {category.description} {count === 0 ? "No pages yet." : `${count} ${count === 1 ? "page" : "pages"}.`}
+                </span>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+
+    <h2>Guides</h2>
+    <ul class="card-list">
+      {
+        guides.map((guide) => (
+          <li>
+            <a href={`${base}guides/${guide.id}/`}>
+              <strong>{guide.data.title}</strong>
+              <span>
+                {categories.find((category) => category.slug === guide.data.category)?.name}
+                {" · "}
+                Verified {formatDate(guide.data.lastVerified)}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <Sources />
+  </article>
+</Base>

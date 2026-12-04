@@ -1,0 +1,33 @@
+---
+import Base from "../layouts/Base.astro";
+import Sources from "../components/Sources.astro";
+import { formatDate } from "../lib/format";
+
+const verified = new Date("2026-12-04T00:00:00Z");
+const description =
+  "Terms for New Authority Stack. The notes are not legal, insurance, or financial advice, and filings and fees change.";
+---
+
+<Base title="Terms" description={description}>
+  <article class="prose">
+    <p class="kicker">Terms</p>
+    <h1>Terms and disclaimer</h1>
+    <p class="verified">Last verified <time datetime="2026-12-04">{formatDate(verified)}</time></p>
+    <p>
+      <strong>This site is not legal, insurance, or financial advice.</strong> It is not a law firm, an insurance agency, a freight broker, a factoring company, or a government office. Nothing here creates a client relationship.
+    </p>
+    <p>
+      The notes describe public pages as of the "last verified" date on each guide. FMCSA rules, UCR fees, and company prices change. A contract you sign controls your deal, not this site. Confirm a filing with FMCSA or the UCR Plan, and confirm a fee with the company, before you rely on a number.
+    </p>
+    <p>
+      "Not published" means a figure was not on the cited page on the verified date. It does not mean the charge is zero, and it does not mean a salesperson will quote that.
+    </p>
+    <p>
+      There is no warranty that a page is complete or current. To the extent the law allows, the operator of this site is not liable for decisions you make from it, including a filing, a policy, or a factoring agreement.
+    </p>
+    <p>
+      You may link to these pages. You may not copy a page and present it as your own product review or as an official FMCSA document.
+    </p>
+    <Sources />
+  </article>
+</Base>

@@ -1,0 +1,29 @@
+---
+interface Source {
+  title: string;
+  url: string;
+  publisher: string;
+}
+interface Props {
+  sources?: Source[];
+}
+const { sources = [] } = Astro.props;
+---
+
+<section class="sources" aria-labelledby="sources-heading">
+  <h2 id="sources-heading">Sources</h2>
+  {
+    sources.length === 0 ? (
+      <p>No outside sources. This page does not state facts from other sites.</p>
+    ) : (
+      <ol>
+        {sources.map((source) => (
+          <li>
+            {source.publisher}.{" "}
+            <a href={source.url} rel="noopener">{source.title}</a>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+</section>

@@ -1,0 +1,63 @@
+---
+import "../styles/site.css";
+import Seo from "../components/Seo.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import AdSlot from "../components/AdSlot.astro";
+import { siteConfig } from "../../site.config.mjs";
+
+interface Props {
+  title: string;
+  description: string;
+  type?: "website" | "article";
+  published?: Date;
+  modified?: Date;
+  jsonLd?: Record<string, unknown>[];
+}
+
+const seo = Astro.props;
+const { analytics } = siteConfig;
+const measurementId = analytics.measurementId.trim();
+const analyticsOn = analytics.enabled && measurementId.startsWith("G-");
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
+    <Seo {...seo} />
+    <!--
+      Analytics placeholder. No tracker loads unless site.config.mjs sets
+      analytics.enabled = true and a GA4 measurement id.
+    -->
+    {
+      analyticsOn && (
+        <>
+          <script async src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`} />
+          <script is:inline define:vars={{ measurementId }}>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){window.dataLayer.push(arguments);}
+            gtag("js", new Date());
+            gtag("config", measurementId);
+          </script>
+        </>
+      )
+    }
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <Header />
+    <div class="wrap page">
+      <AdSlot slot="top" />
+      <div class="page-grid">
+        <main id="content">
+          <slot />
+        </main>
+        <AdSlot slot="rail" />
+      </div>
+    </div>
+    <Footer />
+  </body>
+</html>

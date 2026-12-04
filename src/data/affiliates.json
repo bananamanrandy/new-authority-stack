@@ -1,0 +1,42 @@
+{
+  "apex": {
+    "name": "Apex Capital",
+    "url": "https://www.apexcapitalcorp.com/factoring/new-authorities-freight-factoring/",
+    "affiliate": false
+  },
+  "ecapital": {
+    "name": "eCapital",
+    "url": "https://ecapital.com/products/freight-factoring/",
+    "affiliate": false
+  },
+  "otr-solutions": {
+    "name": "OTR Solutions",
+    "url": "https://otrsolutions.com/freight-factoring-for-new-authorities",
+    "affiliate": false
+  },
+  "outgo": {
+    "name": "Outgo",
+    "url": "https://outgo.dat.com/rates",
+    "affiliate": false
+  },
+  "porter": {
+    "name": "Porter Freight Funding",
+    "url": "https://porterfreightfunding.com/freight-factoring/factoring-rates/",
+    "affiliate": false
+  },
+  "rts": {
+    "name": "RTS",
+    "url": "https://rtsinc.com/trucking-services/freight-factoring",
+    "affiliate": false
+  },
+  "triumph": {
+    "name": "Triumph",
+    "url": "https://triumph.io/solutions/quickpay/",
+    "affiliate": false
+  },
+  "truckstop": {
+    "name": "Truckstop",
+    "url": "https://drive.truckstop.com/factoring-retargeting-fb/",
+    "affiliate": false
+  }
+}

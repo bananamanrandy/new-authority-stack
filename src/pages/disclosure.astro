@@ -1,0 +1,33 @@
+---
+import Base from "../layouts/Base.astro";
+import Sources from "../components/Sources.astro";
+import { formatDate } from "../lib/format";
+
+const verified = new Date("2026-12-04T00:00:00Z");
+const description =
+  "Affiliate disclosure for New Authority Stack. Partner links currently go to company sites and are not paid links.";
+---
+
+<Base title="Affiliate disclosure" description={description}>
+  <article class="prose">
+    <p class="kicker">Disclosure</p>
+    <h1>Affiliate disclosure</h1>
+    <p class="verified">Last verified <time datetime="2026-12-04">{formatDate(verified)}</time></p>
+    <p>
+      Some guides link to freight factoring companies and may later link to fuel cards, ELDs, insurers, and compliance services. Those links are stored in one file, <code>src/data/affiliates.json</code>.
+    </p>
+    <p>
+      Today every partner entry points at the company's own site and is marked <code>affiliate: false</code>. No affiliate account is connected. Those links do not use <code>rel="sponsored"</code>.
+    </p>
+    <p>
+      If an entry is later switched to <code>affiliate: true</code>, the build adds <code>rel="sponsored nofollow"</code> to that link. A commission, if one is ever paid, would come from the company when someone signs up through that link. It would not change the sentence on the page. A fee the company does not publish stays "not published."
+    </p>
+    <p>
+      Guides that can carry these links show a short disclosure under the title. Pages that only cite government sites do not.
+    </p>
+    <p>
+      We do not sell rankings, and we do not take payment to add or remove a fact. A company that wants a correction sends the page and the primary source, the same as anyone else.
+    </p>
+    <Sources />
+  </article>
+</Base>
