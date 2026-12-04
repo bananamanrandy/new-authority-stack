@@ -116,6 +116,13 @@ Ad slots are empty boxes in `src/components/AdSlot.astro`. Do not paste ad code 
 
 Analytics does not load. In `site.config.mjs`, `analytics.enabled` is `false` and `measurementId` is empty. Set both, to a real GA4 id starting with `G-`, only after the privacy page is updated to say the tracker is on.
 
+## Search Console
+
+Two Google Search Console verification artifacts are required on every deploy. Do not remove either one.
+
+- The meta tag in `src/layouts/Base.astro`: `<meta name="google-site-verification" content="XuChl0j7GvRpM7vMRZ2oiH1ekdyiuJFRfMkngj7UkoM" />`. It has to stay in the shared head so it is on every page, including the homepage.
+- The static file `public/google366fdbe7e6bb3751.html`. Its only content is the line `google-site-verification: google366fdbe7e6bb3751.html`. Leave it in `public/` so Astro copies it unchanged and does not add it to the sitemap.
+
 ## Contact
 
 `contact.email` in `site.config.mjs` is `prop.dees@gmail.com`. The contact page is a mailto link. No form service is connected.
