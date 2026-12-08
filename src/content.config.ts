@@ -5,6 +5,8 @@ const guides = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/guides" }),
   schema: z.object({
     title: z.string().min(8),
+    /** `<title>` when `title` is too long. The visible h1 stays `title`. */
+    seoTitle: z.string().min(8).max(65).optional(),
     description: z.string().min(40).max(170),
     category: z.enum([
       "factoring",
