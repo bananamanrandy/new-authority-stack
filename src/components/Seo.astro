@@ -8,6 +8,8 @@ interface Props {
   published?: Date;
   modified?: Date;
   jsonLd?: Record<string, unknown>[];
+  /** On guide pages, drop the site-name suffix when the branded title would exceed 65 characters. */
+  shortenTitle?: boolean;
 }
 
 const {
@@ -17,9 +19,13 @@ const {
   published,
   modified,
   jsonLd = [],
+  shortenTitle = false,
 } = Astro.props;
 
-const fullTitle = title === siteConfig.name ? title : `${title} · ${siteConfig.name}`;
+const TITLE_LIMIT = 65;
+const withSite = `${title} · ${siteConfig.name}`;
+let fullTitle = title === siteConfig.name ? title : withSite;
+if (shortenTitle && fullTitle.length > TITLE_LIMIT) fullTitle = title;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const json = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
 ---
@@ -36,7 +42,6 @@ const json = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
 <meta property="og:locale" content="en_US" />
 {published && <meta property="article:published_time" content={published.toISOString()} />}
 {modified && <meta property="article:modified_time" content={modified.toISOString()} />}
-<meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content={fullTitle} />
 <meta name="twitter:description" content={description} />
 {jsonLd.length > 0 && <script type="application/ld+json" set:html={json} />}

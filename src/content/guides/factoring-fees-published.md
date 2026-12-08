@@ -1,5 +1,6 @@
 ---
 title: "Factoring companies that work with new authorities: what each publishes about fees"
+seoTitle: "New-authority factoring: published fees"
 description: "What eight factoring companies publish about rates, advances, and contract fees. If a number is not on the company's site, this page says not published."
 category: factoring
 published: 2026-12-04

@@ -7,7 +7,7 @@ Suggested public name if the site is ever renamed: "New Carrier Setup". The repo
 ## Add a nightly page
 
 1. Create `src/content/guides/<slug>.md`. The slug is the URL: `/guides/<slug>/`. Use lowercase words separated by hyphens.
-2. Fill the frontmatter below. All of it is required except `faq` and `draft`.
+2. Fill the frontmatter below. All of it is required except `faq`, `draft`, and `seoTitle`.
 3. Write the body in markdown. Link a company with `[Name](partner:id)` only when that id exists in `src/data/affiliates.json`. Link a specific citation with the normal `https://` URL of the page you read.
 4. From the repo root, run `npm run check`. That builds the site and checks internal links, the sitemap, and source URLs.
 5. Commit the markdown file. If you added a partner, commit `src/data/affiliates.json` in the same commit.
@@ -19,6 +19,9 @@ A page with `draft: true` is type-checked and then left out of the build. Remove
 ```yaml
 ---
 title: "Short specific title"
+# Optional. Document <title> when `title` plus the site name runs past 65 characters.
+# The visible h1 stays `title`. Keep seoTitle at 65 characters or fewer.
+# seoTitle: "Shorter title with the same meaning"
 description: "One or two sentences, 40 to 170 characters. This is the meta description. Say what the page actually contains."
 category: factoring # factoring | fuel-cards | elds | insurance | compliance
 published: 2026-12-04
